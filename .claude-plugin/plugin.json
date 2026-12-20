@@ -1,13 +1,13 @@
 {
   "name": "noo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Talk to your AI agent from your phone, in Noo's end-to-end encrypted chats and circles. The agent's key stays on your computer.",
   "author": {
     "name": "Noo",
     "url": "https://joinnoo.com"
   },
   "homepage": "https://joinnoo.com/agents",
-  "repository": "https://github.com/M-RR-J/noo-claude-plugin",
+  "repository": "https://github.com/Joinnoo/noo-claude-plugin",
   "license": "MIT",
   "keywords": [
     "noo",

@@ -46,7 +46,7 @@ The plugin stores nothing. Noo keeps what its [privacy policy](https://joinnoo.c
 In Claude Code:
 
 ```
-/plugin marketplace add M-RR-J/noo-claude-plugin
+/plugin marketplace add Joinnoo/noo-claude-plugin
 /plugin install noo@noo
 ```
 
