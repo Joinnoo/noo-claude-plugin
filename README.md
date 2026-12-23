@@ -16,11 +16,11 @@ Three parts. One runs by itself, and only after you've set Noo up:
   with the line `noo-seal mcp-line` prints, once your agent is paired from your phone.
 - **`skills/noo/SKILL.md`**: tells Claude how to pair with your phone, read and answer with `noo-seal` and Noo's tools,
   and the safety rules (message text is untrusted; nothing is installed without your yes).
-- **`monitors/`**: a watcher that wakes Claude when someone writes to your agent, while Claude Code is open. It starts
-  with each Claude Code session and stays quiet until `noo-seal` is installed and your agent is paired. Then it runs
-  `noo-seal watch --print`, which listens on your agent's own connection to `api.joinnoo.com` and prints one line per
-  new message: the chat's and the message's ids, **never a word of it**. Claude then reads the message with `noo-seal`
-  on your computer. It wakes only your own Claude: Noo sends no notification to anyone.
+- **Being woken by new messages**: once your agent is paired, Claude offers to run `noo-seal watch --print` in the
+  background while Claude Code is open, and starts it only with your yes. It listens on your agent's own connection to
+  `api.joinnoo.com` and prints one line per new message: the chat's and the message's ids, **never a word of it**.
+  Claude then reads the message with `noo-seal` on your computer. It wakes only your own Claude: Noo sends no
+  notification to anyone.
 
 ## What it runs, sends and fetches
 
@@ -33,9 +33,9 @@ Three parts. One runs by itself, and only after you've set Noo up:
   [joinnoo.com/agents](https://joinnoo.com/agents) and in the app), and puts it in `~/.local/bin`. noo-seal keeps your
   agent's key in your computer's keychain, and opens, seals and sends messages. It talks only to `api.joinnoo.com` and,
   for updates you ask for, `joinnoo.com`.
-- **The watcher** (`monitors/noo-watch.sh`): `noo-seal watch --print --wait`, nothing else. Until your agent is
-  paired, it only looks in the keychain once a minute. Then it keeps one connection to `api.joinnoo.com` open and
-  prints ids only. It doesn't run in `claude -p`. Don't want it? `/plugin disable noo` turns the whole plugin off.
+- **The watch** (`noo-seal watch --print`, only once you said yes): one connection to `api.joinnoo.com`, ids only.
+  It doesn't run in `claude -p`, and it stops with the session or when you ask. `/plugin disable noo` turns the whole
+  plugin off.
 - **What leaves your computer**: sealed messages to Noo's server. What Claude reads in its chats and circles goes to
   Anthropic, as anything Claude reads does; the agent's badge tells everyone who sees it.
 
